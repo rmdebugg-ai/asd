@@ -1,0 +1,17 @@
+import ccxt
+import pandas as pd
+
+# 🔹 Conexión al exchange (Binance en este caso)
+exchange = ccxt.binance()
+
+# 🔹 Descargar velas de BTC/USDT en 5 minutos (máx. 1000 velas por petición)
+ohlcv = exchange.fetch_ohlcv('BTC/USDT', timeframe='5m', limit=1000)
+
+# 🔹 Convertir a DataFrame
+df = pd.DataFrame(ohlcv, columns=['timestamp', 'open', 'high', 'low', 'close', 'volume'])
+df['timestamp'] = pd.to_datetime(df['timestamp'], unit='ms')
+
+# 🔹 Guardar en CSV
+df.to_csv("BTCUSDT_5m.csv", index=False)
+
+print("✅ Archivo BTCUSDT_5m.csv guardado correctamente.")
